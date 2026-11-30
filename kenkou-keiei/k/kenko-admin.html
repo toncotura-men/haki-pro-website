@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // 公開先のアドレス（○○.vercel.app）で直接開いたら、haki-pro.com の同じページへ移す。
+      // メールのリンクから来たときのログインの合言葉（# の後ろ）も一緒に渡す
+      (function () {
+        if (!/\.vercel\.app$/.test(location.hostname)) return
+        var p = location.pathname, m = p.match(/\/kenkou-keiei(\/\w+)/), to = m ? m[1] : /sample/.test(p) ? '/sample' : '/admin'
+        if (to) location.replace('https://haki-pro.com/kenkou-keiei' + to + location.search + location.hash)
+      })()
+    </script>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>健康と働き方の診断 | HAKI pro</title>
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/kenkou-keiei/k/assets/kenkoAdmin-DybcSr2d.js"></script>
+    <link rel="modulepreload" crossorigin href="/kenkou-keiei/k/assets/analyze-BaYKNoeZ.js">
+    <link rel="stylesheet" crossorigin href="/kenkou-keiei/k/assets/analyze-C2ZmIys4.css">
+    <link rel="stylesheet" crossorigin href="/kenkou-keiei/k/assets/kenkoAdmin-qDuy0KQR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
