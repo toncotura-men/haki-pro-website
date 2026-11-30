@@ -29,28 +29,24 @@
   ],
   "rewrites": [
     {
-      "source": "/kenkou-keiei/k/:path+",
-      "destination": "https://pumps-tracker-v2.vercel.app/:path+"
-    },
-    {
       "source": "/kenkou-keiei/",
-      "destination": "https://pumps-tracker-v2.vercel.app/kenko.html"
+      "destination": "/kenkou-keiei/k/kenko.html"
     },
     {
       "source": "/kenkou-keiei/admin",
-      "destination": "https://pumps-tracker-v2.vercel.app/kenko-admin.html"
+      "destination": "/kenkou-keiei/k/kenko-admin.html"
     },
     {
       "source": "/kenkou-keiei/sample",
-      "destination": "https://pumps-tracker-v2.vercel.app/kenko-admin.html"
+      "destination": "/kenkou-keiei/k/kenko-admin.html"
     },
     {
       "source": "/kenkou-keiei/manage",
-      "destination": "https://pumps-tracker-v2.vercel.app/kenko-admin.html"
+      "destination": "/kenkou-keiei/k/kenko-admin.html"
     },
     {
       "source": "/kenkou-keiei/apply",
-      "destination": "https://pumps-tracker-v2.vercel.app/kenko-admin.html"
+      "destination": "/kenkou-keiei/k/kenko-admin.html"
     },
     {
       "source": "/pumps/",
