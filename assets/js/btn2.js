@@ -2,7 +2,7 @@
    2026-11-03 オーナー指示「縦に大きすぎる・もっとかっこいいボタンに・他のとこも」
    2026-11-03 HAKI pro・PUMPS も同じ作りに（オーナー指示「全てこのボタンに統一」）。3サイトで同じ中身のファイルを置く。直すときは3つとも
    ・読み上げ（スクリーンリーダー）には元の文がそのまま読まれるよう aria-label を付ける
-   ・スマホは押した瞬間に文字が流れる（kb-roll）
+   ・押すと少し沈み、光が1回走る（kb-tap）。カーソルを乗せても文字は動かさない（2026-12-01）
    ・画面に入ると1字ずつ立ち上がる（kb-wait → kb-in） */
 (function () {
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,10 +54,11 @@
     else if (el.classList.contains("drawer-cta")) el.classList.add("kb-d");
     el.classList.add("kb-p");
 
-    el.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "mouse" || reduce) return;
-      el.classList.add("kb-roll");
-      setTimeout(function () { el.classList.remove("kb-roll"); }, 700);
+    // 押したとき：光が1回走る（マウス・指どちらも。文字は動かさない。2026-12-01 安部さん指示）
+    el.addEventListener("pointerdown", function () {
+      if (reduce) return;
+      el.classList.toggle("kb-tap", false); void el.offsetWidth; el.classList.add("kb-tap");
+      setTimeout(function () { el.classList.toggle("kb-tap", false); }, 650);
     });
 
     if (!reduce && "IntersectionObserver" in window && !el.classList.contains("kb-f") && !el.classList.contains("kb-d")) {
