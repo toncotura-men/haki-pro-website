@@ -17,7 +17,7 @@
   min-height: 0; height: var(--kb-h); flex-shrink: 0; padding: 0 calc(var(--kb-px) - 4px) 0 var(--kb-px) !important;
   border: 0 !important; border-radius: 0 !important; clip-path: none !important;
   background: none !important; box-shadow: none !important; backdrop-filter: none !important;
-  color: var(--kb-ink) !important; font-family: "Zen Kaku Gothic New", sans-serif; font-size: var(--kb-fs) !important;
+  color: var(--kb-ink) !important; font-family: var(--font, "Noto Sans JP", sans-serif); font-size: var(--kb-fs) !important;
   font-weight: 700; letter-spacing: .06em; line-height: 1; white-space: nowrap; text-decoration: none;
   transition: scale .18s ease-out; -webkit-tap-highlight-color: transparent;
 }
@@ -49,7 +49,7 @@
 .kb-sp { width: .3em; }
 
 /* 矢印：抜けて、次が入る */
-.kb-a { position: relative; display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; overflow: hidden; font-style: normal; font-family: "Anton", "Zen Kaku Gothic New", sans-serif; font-weight: 400; }
+.kb-a { position: relative; display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; overflow: hidden; font-style: normal; font-family: "Anton", var(--font, "Noto Sans JP"), sans-serif; font-weight: 400; }
 .kb-a > span { grid-area: 1 / 1; transition: transform .5s var(--kb-e); }
 .kb-a > span + span { transform: translateX(-140%); }
 
