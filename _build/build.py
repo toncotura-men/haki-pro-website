@@ -707,8 +707,8 @@ def build_health():
     ]
     # 進め方（2026-12-01 安部さん指示「まずは無料の社内アンケート → 出てきた課題を基に施策。フローをわかりやすく」）
     flow = [
-        ("社内アンケート<br />（無料）", "社員さまがスマホで QR コードを読み、約15分で答えます。<br />名前は出ません。", "無料で申し込む", "/kenkou-keiei/apply"),
-        ("結果から<br />課題が見える", "回答を集計し、睡眠・運動・食事・ストレスなど、会社の課題を報告書にまとめてお渡しします。", "報告書の見本を見る", "/kenkou-keiei/sample"),
+        ("社内アンケート<br />（無料）", "お申し込みのあと、担当者が伺ってご説明します。<br />社員さまはスマホで約15分、名前は出ません。", "くわしく見る", "survey/"),
+        ("結果から<br />課題が見える", "回答を集計し、睡眠・運動・食事・ストレスなど、会社の課題を報告書にまとめてお渡しします。"),
         ("課題に合わせて<br />施策を打つ", "見えた課題に合う取り組みを選んで行います。<br />運動指導・栄養調査・ストレスチェック・セミナーなど。", "プログラムを見る", "#program"),
         ("半年後に<br />測り直す", "同じアンケートにもう一度答えてもらい、数字の変化で効果を確かめます。"),
     ]
@@ -722,7 +722,7 @@ def build_health():
         </div>
         {cols(flow, n=4)}
         <div class="btn-row reveal" style="margin-top:40px">
-          <a class="btn magnetic" href="/kenkou-keiei/apply">無料でアンケートを申し込む <span class="arr">{arrow()}</span></a>
+          <a class="btn magnetic" href="survey/#apply">無料でアンケートを申し込む <span class="arr">{arrow()}</span></a>
         </div>
       </div>
     </section>
@@ -845,12 +845,98 @@ def build_health():
             <li><b>3</b>診断結果とガイドを受け取る</li>
           </ol>
           <a class="btn btn-rainbow dl-start-btn" href="shindan/">診断をはじめる <span class="arr">{arrow()}</span></a>
+          <a class="dl-start-pdf" href="survey/">社員全員のアンケート（無料）はこちら <span aria-hidden="true">→</span></a>
           <a class="dl-start-pdf" href="{pre}assets/doc/haki-pro-kenko-keiei.pdf" download="HAKIpro_kenko-keiei_hajimeno-ippo.pdf">資料（PDF）だけダウンロードする <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 {donation(pre)}{cta(pre)}"""
     page("health-management", "健康経営サポート事業", "元プロアスリートと専門家が「組織のパーソナルトレーナー」として、月1回の運動指導の月額プラン（月50,000円から）・体力測定・栄養調査・ストレスチェックなどで、企業の健康経営を支えます。", body, scene=True)
+
+
+def build_survey():
+    """健康と働き方のアンケート（無料。社員全員が答える）。2026-12-01 安部さん指示：
+    「3分診断とは別に、ちゃんとアンケートの話を作って」「正規で申し込まないとできないように。担当の人が伺う」。
+    申し込み（/kenkou-keiei/apply）は受付だけ。担当者が伺って説明し、管理画面で承認してから QR が出る（kenkou-keiei-lp の shindan）。
+    アクサ生命の名前・ロゴは、先方が文面を OK するまで載せない（協力会社の同行は「生命保険会社の担当者」と書く）"""
+    pre = "../../"
+    know = [
+        ("体調不良で、年にいくら失っているか", "休み・仕事のはかどらなさを、社員数と給与からお金に直します。"),
+        ("健康のリスクは、どこにあるか", "睡眠・運動・食事・たばこ・お酒など、多い順に並べます。"),
+        ("体の痛みが、仕事をじゃましていないか", "肩・腰・目など、痛みのある人の割合と仕事への影響。"),
+        ("働き方が、睡眠と体を削っていないか", "残業・通勤・夜の仕事と、睡眠の質の関係。"),
+        ("何に、ストレスを感じているか", "仕事の量・人間関係・やりがいなど、どこに偏りがあるか。"),
+        ("最初に、何から手をつけるか", "結果から、御社で最初に打つ手を順番にお伝えします。"),
+    ]
+    steps = [
+        ("申し込む", "このページから。<br />無料です。"),
+        ("担当者からご連絡", "お電話かメールで、<br />伺う日を決めます。"),
+        ("担当者が伺う", "進め方と受付の期間を、<br />ご一緒に決めます。"),
+        ("社員さまが答える", "QR コードから約15分。<br />名前は出ません。"),
+        ("結果をお伝えする", "報告書で、課題と<br />最初に打つ手を。"),
+        ("半年後に測り直す", "同じアンケートで、<br />変化を確かめます。"),
+    ]
+    diff = dtable(
+        ["", "健康と働き方のアンケート", "健康経営かんたん診断"],
+        [
+            ("答える人", "社員さま全員", "ご担当者さま1人"),
+            ("かかる時間", "1人 約15分", "約3分"),
+            ("わかること", "社員の体と働き方の今・損失の見込み・部署ごとの差", "会社の取り組みの進み具合の目安"),
+            ("始め方", "申し込み → 担当者が伺ってご説明", "その場ですぐ"),
+            ("料金", "無料", "無料"),
+        ],
+    )
+    body = hero("SURVEY", "まずは、社員の今を<br />無料で調べる。", "社員さま全員にスマホで答えてもらう、健康と働き方のアンケートです。<br />担当者が伺ってご説明し、結果から御社の課題と打つ手をお伝えします。", "pulse",
+                crumbs=crumbs(pre, ("健康経営", f"{pre}health-management/"), ("健康と働き方のアンケート", None))) + f"""
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow reveal">REPORT</p>
+          <h2 class="h2 split">報告書でわかること</h2>
+          <p class="lead reveal">回答を集計し、御社だけの報告書にまとめます。<br />答えた人が5人より少ない部署の数字は出しません。</p>
+        </div>
+        {cols(know, n=3)}
+      </div>
+    </section>
+
+    <section class="sec bg-2">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow reveal">FLOW</p>
+          <h2 class="h2 split">申し込みから、<br />結果をお伝えするまで</h2>
+          <p class="lead reveal">お申し込みは受付です。<br />担当者が伺ってご説明したあとに、アンケートが始まります。<br />協力している生命保険会社の担当者が同行することがあります。</p>
+        </div>
+        {track(steps, light=True)}
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow reveal">DIFFERENCE</p>
+          <h2 class="h2 split">かんたん診断との違い</h2>
+          <p class="lead reveal">かんたん診断は、ご担当者さまが会社の取り組みを3分で確かめるものです。<br />アンケートは、社員さま一人ひとりの体と働き方を調べます。</p>
+        </div>
+        {diff}
+        <div class="btn-row reveal" style="margin-top:32px">
+          <a class="link-arrow" href="../shindan/">かんたん診断はこちら <span class="circle">{arrow()}</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec night" id="apply" data-dark>
+      <div class="wrap-narrow" style="text-align:center">
+        <p class="eyebrow reveal" style="justify-content:center">APPLY</p>
+        <h2 class="h2 split">無料で申し込む</h2>
+        <p class="lead reveal" style="margin:20px auto 0">会社名・ご担当者さまのお名前・ご連絡先・社員の人数を入れるだけです。<br />担当者からご連絡し、伺う日を決めます。</p>
+        <div class="btn-row reveal" style="justify-content:center;margin-top:32px">
+          <a class="btn magnetic" href="/kenkou-keiei/apply">申し込みのページへ <span class="arr">{arrow()}</span></a>
+        </div>
+        <p class="note reveal" style="margin-top:20px">答える社員さまが5人以上の会社さまが対象です。</p>
+      </div>
+    </section>
+{cta(pre)}"""
+    page("health-management/survey", "健康と働き方のアンケート（無料）", "社員さま全員にスマホで答えてもらう、健康と働き方のアンケート（無料）。担当者が伺ってご説明し、報告書から御社の課題と最初に打つ手をお伝えします。半年後に測り直して変化を確かめます。", body, scene=True)
 
 
 def build_shindan():
@@ -1463,6 +1549,7 @@ if __name__ == "__main__":
     build_project()
     build_health()
     build_shindan()
+    build_survey()
     build_ball()
     build_sponsor()
     build_specialists()
