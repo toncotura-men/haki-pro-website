@@ -39,6 +39,9 @@ haki-pro.com（株式会社HAKI pro）の作り直し。旧サイトは WordPres
 - 元のプログラムはリポジトリ kenkou-keiei-lp の `shindan/`。そこで `npm run publish` を動かすと、組み立てた物がこのリポジトリの `kenkou-keiei/k/` に入る（手で直さない）。それを main に入れると公開
 - `vercel.json` の rewrites で **haki-pro.com/kenkou-keiei/**（回答 `?c=合言葉`）→ `kenkou-keiei/k/kenko.html`、`/kenkou-keiei/admin`（管理）・`/sample`（見本の報告書）・`/apply`（申し込み）・`/manage`（ご担当者ページ）→ `kenkou-keiei/k/kenko-admin.html`
 
+- 健康経営のページの最初に「進め方」（`#flow`、2026-12-01 安部さん指示）：① 社内アンケート（無料。/kenkou-keiei/apply）→ ② 結果から課題が見える（/kenkou-keiei/sample）→ ③ 課題に合わせて施策（#program）→ ④ 半年後に測り直す。
+  **アクサ生命の名前・ロゴは、アクサ生命の担当者が文面を書面（メール）で OK するまで載せない**（保険会社は外の会社が名前を使う文を社内で審査するため）。OK が出たら、FLOW の下に「アクサ生命保険株式会社と連携し、企業の健康経営を応援しています。」の1行を足す
+
 ## お問い合わせ（2026-10 オーナー決定）
 - 通常のお問い合わせは info@haki-pro.com（入力内容でメールを作る方式）
 - 野球スクールのお問い合わせは PUMPS サイトのフォーム https://pro.form-mailer.jp/fms/39ce6285355128
