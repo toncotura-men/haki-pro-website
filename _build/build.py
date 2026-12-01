@@ -705,7 +705,27 @@ def build_health():
         ("申請する", "経済産業省の「ACTION！健康経営」から、毎年8月〜10月中旬に申請します。"),
         ("認定の発表", "翌年3月。<br />認定されるとホームページや名刺に認定マークを使えます。" + MARK),
     ]
+    # 進め方（2026-12-01 安部さん指示「まずは無料の社内アンケート → 出てきた課題を基に施策。フローをわかりやすく」）
+    flow = [
+        ("社内アンケート<br />（無料）", "社員さまがスマホで QR コードを読み、約15分で答えます。<br />名前は出ません。", "無料で申し込む", "/kenkou-keiei/apply"),
+        ("結果から<br />課題が見える", "回答を集計し、睡眠・運動・食事・ストレスなど、会社の課題を報告書にまとめてお渡しします。", "報告書の見本を見る", "/kenkou-keiei/sample"),
+        ("課題に合わせて<br />施策を打つ", "見えた課題に合う取り組みを選んで行います。<br />運動指導・栄養調査・ストレスチェック・セミナーなど。", "プログラムを見る", "#program"),
+        ("半年後に<br />測り直す", "同じアンケートにもう一度答えてもらい、数字の変化で効果を確かめます。"),
+    ]
     body = hero("WELLNESS", "企業の健康は、<br />従業員の健康で<br />支えられている。", "「組織のパーソナルトレーナー」として、従業員の健康から会社の生産性を高めます。", "pulse", crumbs=crumbs(pre, ("健康経営サポート事業", None))) + f"""
+    <section class="sec flow" id="flow">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow reveal">FLOW</p>
+          <h2 class="h2 split">まずは、無料の<br />社内アンケートから。</h2>
+          <p class="lead reveal">いきなり契約ではなく、社員さまの今の状態を知るところから始めます。<br />課題が見えてから、打つ手を決めます。</p>
+        </div>
+        {cols(flow, n=4)}
+        <div class="btn-row reveal" style="margin-top:40px">
+          <a class="btn magnetic" href="/kenkou-keiei/apply">無料でアンケートを申し込む <span class="arr">{arrow()}</span></a>
+        </div>
+      </div>
+    </section>
     <section class="sec">
       <div class="wrap split-2" style="align-items:start">
         <div>
@@ -786,7 +806,7 @@ def build_health():
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="program">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow reveal">PROGRAM</p>
