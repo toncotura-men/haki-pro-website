@@ -165,7 +165,8 @@
       el.addEventListener("pointerleave", function () { el.style.transition = ""; el.style.transform = ""; });
     });
     /* 吸い付くボタン */
-    $$(".magnetic").forEach(function (el) {
+    /* ボタン（.btn など）は吸い付かせない（2026-12-01 安部さん指示「カーソルで触るとすごく動く。枠と文字は動かさないで」） */
+    $$(".magnetic:not(.btn):not(.nav-cta):not(.drawer-cta):not(.fab)").forEach(function (el) {
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect();
         el.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * 0.18 + "px," + (e.clientY - r.top - r.height / 2) * 0.28 + "px)";

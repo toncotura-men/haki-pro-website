@@ -2,8 +2,8 @@
    ボタンの作り直し（2026-11-03 オーナー指示「縦に大きすぎる・もっとかっこよく・他のとこも」）
    ・全ページで最後に読み込む。中身の組み替えは assets/js/btn2.js（文字を1字ずつに分ける）
    ・形：少し斜めの板（スポーツの勢い）。高さは 48px 前後に詰めた
-   ・動き：画面に入ると文字が1字ずつ下から立ち上がる／カーソルを乗せると文字が上へ流れて入れ替わる・
-     矢印が抜けて次の矢印が入る／主なボタンは光が数秒ごとに走る／押すと少し縮む（スマホは押すと文字が流れる）
+   ・動き：画面に入ると文字が1字ずつ下から立ち上がる／主なボタンは光が数秒ごとに走る／押すと少し沈み光が1回走る。
+     カーソルを乗せても枠・文字は動かさない（2026-12-01 安部さん指示）
    ・背景・斜めの形は ::before に描く（磁石の動き data-magnetic が要素の transform を使うため）
    ・「視差効果を減らす」の設定では動かさない
    ・2026-11-03 オーナー指示「全てこのボタンに統一」：HAKI pro・PUMPS も同じ中身のファイルを置く（直すときは3つとも）。色は全部オレンジ
@@ -58,18 +58,13 @@
 .kb.kb-wait .kb-a > span:first-child { transform: translateX(-140%); }
 .kb.kb-in .kb-c > span:first-child { transition-duration: .7s; transition-timing-function: cubic-bezier(.2, .8, .2, 1); transition-delay: calc(120ms + var(--i) * 40ms); }
 
-/* 乗せた・押したとき：文字が上へ流れて入れ替わる */
+/* 乗せたとき：枠も文字も動かさない。少し明るくなるだけ（2026-12-01 安部さん指示「カーソルで触るとすごく動くから、枠と文字は動かさないで、タップしたら少しアニメーションがあるぐらいに」）
+   押したとき：少し沈み（scale .96）、光が1回だけ走る（.kb-tap） */
 @media (hover: hover) and (pointer: fine) {
-  .kb:hover .kb-c > span:first-child { transform: translateY(-115%); }
-  .kb:hover .kb-c > span + span { transform: translateY(0); }
-  .kb:hover .kb-a > span:first-child { transform: translateX(140%); }
-  .kb:hover .kb-a > span + span { transform: translateX(0); }
-  .kb.kb.kb.kb:hover::before { filter: brightness(1.08); box-shadow: 0 16px 34px -14px var(--kb-glow, rgba(224, 79, 8, .95)); background-color: transparent; }
+  .kb.kb.kb.kb:hover::before { filter: brightness(1.06); }
 }
-.kb.kb-roll .kb-c > span:first-child { transform: translateY(-115%); }
-.kb.kb-roll .kb-c > span + span { transform: translateY(0); }
-.kb.kb-roll .kb-a > span:first-child { transform: translateX(140%); }
-.kb.kb-roll .kb-a > span + span { transform: translateX(0); }
+.kb.kb.kb.kb.kb-tap::before { animation: kb-tap .6s cubic-bezier(.3, 0, .2, 1) 1; }
+@keyframes kb-tap { 0% { background-position: -160% 0, 0 0; } 100% { background-position: 260% 0, 0 0; } }
 
 /* 主なボタン（申し込み）：光が数秒ごとに走る */
 .kb.kb-p::before, .kb.kb-f::before { animation: kb-shine 4.2s cubic-bezier(.6, 0, .3, 1) 1.2s infinite; }
@@ -93,7 +88,6 @@
 @media (prefers-reduced-motion: reduce) {
   .kb .kb-c > span, .kb .kb-a > span { transition: none !important; }
   .kb.kb-wait .kb-c > span:first-child, .kb.kb-wait .kb-a > span:first-child { transform: none; }
-  .kb:hover .kb-c > span:first-child, .kb.kb-roll .kb-c > span:first-child, .kb:hover .kb-a > span:first-child, .kb.kb-roll .kb-a > span:first-child { transform: none !important; }
   .kb .kb-c > span + span, .kb .kb-a > span + span { visibility: hidden; }
-  .kb.kb-p::before, .kb.kb-f::before { animation: none; }
+  .kb.kb-p::before, .kb.kb-f::before, .kb.kb.kb.kb.kb-tap::before { animation: none; }
 }
