@@ -1436,11 +1436,10 @@ def build_specialists():
       </div>
     </section>
     <section class="sec">
-      <div class="wrap-narrow">
+      <div class="{'wrap' if d['photo2'] else 'wrap-narrow'}">
         <p class="eyebrow reveal">{d['eyebrow']}</p>
         <h2 class="h2 split">{d['title']}</h2>
-        <div class="reveal" style="margin-top:32px">{d['body']}</div>
-        {photo2}
+        <div class="spc-body{' has-photo' if d['photo2'] else ''} reveal" style="margin-top:32px">{d['body']}{photo2}</div>
       </div>
     </section>
     <section class="sec bg-2">
@@ -1466,7 +1465,7 @@ def build_contact():
           <span><span class="k" style="color:rgba(255,255,255,.6)">BASEBALL SCHOOL</span><span style="display:block;font-weight:700;font-size:clamp(13px,3.7vw,17px);white-space:nowrap;margin-top:6px">野球スクール PUMPS へのお問い合わせ</span><span style="display:block;font-size:13px;color:rgba(255,255,255,.7);margin-top:4px"><span style="display:inline-block">スクール専用の</span><span style="display:inline-block">お問い合わせフォームが開きます</span></span></span>
           <span class="link-arrow"><span class="circle">{arrow(True)}</span></span>
         </a>
-        <form class="form card reveal" data-mailto="{MAIL}" data-school-form="{SCHOOL_FORM}" novalidate>
+        <form class="form card reveal contact-form" data-mailto="{MAIL}" data-school-form="{SCHOOL_FORM}" novalidate>
           <div class="field"><label for="f-name">お名前 <span class="req">必須</span></label><input id="f-name" name="name" autocomplete="name" required /><span class="err">お名前を入れてください</span></div>
           <div class="field"><label for="f-org">企業名・屋号</label><input id="f-org" name="org" autocomplete="organization" /></div>
           <div class="field"><label for="f-mail">メールアドレス <span class="req">必須</span></label><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required /><span class="err">メールアドレスを正しく入れてください</span></div>
