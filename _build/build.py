@@ -706,23 +706,18 @@ def build_health():
         ("認定の発表", "翌年3月。<br />認定されるとホームページや名刺に認定マークを使えます。" + MARK),
     ]
     # 進め方（2026-12-01 安部さん指示「まずは無料の社内アンケート → 出てきた課題を基に施策。フローをわかりやすく」）
-    flow = [
-        ("社内アンケート<br />（無料）", "お申し込みのあと、担当者が伺い、社員さまにアンケートに答えていただきます。", "くわしく見る", "survey/"),
-        ("結果から<br />課題が見える", "睡眠・運動・食事・ストレスなど、会社の健康の課題と、どこから手をつけるかが分かります。"),
-        ("課題に合わせて<br />施策を打つ", "見えた課題に合う取り組みを選んで行います。<br />運動指導・栄養調査・ストレスチェック・セミナーなど。", "プログラムを見る", "#program"),
-        ("確かめて、<br />次へ", "取り組みの記録と変化を確かめ、次の年の施策に生かします。"),
-    ]
     body = hero("WELLNESS", "企業の健康は、<br />従業員の健康で<br />支えられている。", "「組織のパーソナルトレーナー」として、従業員の健康から会社の生産性を高めます。", "pulse", crumbs=crumbs(pre, ("健康経営サポート事業", None))) + f"""
     <section class="sec flow" id="flow">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow reveal">FLOW</p>
           <h2 class="h2 split">まずは、無料の<br />社内アンケートから。</h2>
-          <p class="lead reveal">いきなり契約ではなく、社員さまの今の状態を知るところから始めます。<br />課題が見えてから、打つ手を決めます。</p>
+          <p class="lead reveal">いきなり契約ではなく、社員さまの今の状態を知るところから始めます。</p>
         </div>
-        {cols(flow, n=4)}
-        <div class="btn-row reveal" style="margin-top:40px">
+        {steps4()}
+        <div class="btn-row reveal" style="margin-top:40px;align-items:center;gap:28px">
           <a class="btn magnetic" href="survey/#apply">無料でアンケートを申し込む <span class="arr">{arrow()}</span></a>
+          <a class="link-arrow" href="survey/">アンケートについて詳しく <span class="circle">{arrow()}</span></a>
         </div>
       </div>
     </section>
@@ -801,8 +796,8 @@ def build_health():
           <h2 class="h2 split">健康経営優良法人の取り方</h2>
           <p class="lead reveal">認定の評価項目のうち「運動機会の増進」の部分を、HAKI proがお引き受けします。<br />健康宣言がまだの企業さまには、お申し込みの方法からご案内します。</p>
         </div>
-        {rows([(t, d) for t, d in cert])}
-        <p class="note reveal">中小規模法人部門の場合。<br />申請は毎年8月〜10月中旬、認定の発表は翌年3月です。<br />来年秋の申請に向けて、1年分の取り組みの記録を残せます。<br />認定の可否は審査によって決まります。</p>
+        {cols([(t, d) for t, d in cert], n=5)}
+        <p class="note reveal" style="margin-top:28px">中小規模法人部門の場合。<br />申請は毎年8月〜10月中旬、認定の発表は翌年3月です。<br />来年秋の申請に向けて、1年分の取り組みの記録を残せます。<br />認定の可否は審査によって決まります。</p>
       </div>
     </section>
 
@@ -812,7 +807,7 @@ def build_health():
           <p class="eyebrow reveal">PROGRAM</p>
           <h2 class="h2 split">健康経営 各種プログラム</h2>
         </div>
-        {rows([(t, d) for ic, t, d in progs])}
+        {cols([(t, d) for ic, t, d in progs], n=4)}
       </div>
     </section>
 
@@ -909,9 +904,9 @@ def build_survey():
         <div class="sec-head">
           <p class="eyebrow reveal">FLOW</p>
           <h2 class="h2 split">申し込みから、<br />施策を始めるまで</h2>
-          <p class="lead reveal">お申し込みは受付です。<br />担当者が伺ってご説明したあとに、アンケートが始まります。<br />協力している生命保険会社の担当者が同行することがあります。</p>
+          <p class="lead reveal">お申し込みのあと、担当者からご連絡し、伺う日を決めます。<br />協力している生命保険会社の担当者が同行することがあります。</p>
         </div>
-        {track(steps, light=True)}
+        {steps4()}
       </div>
     </section>
 
@@ -1009,6 +1004,25 @@ def rows(items, href=None, start=1, colors=ROW_COLORS):
             f'<span class="row-b"><span class="row-t">{title}</span><span class="row-d">{desc}</span></span>{go}</{tag}></li>'
         )
     return '<ol class="rows" data-stagger>' + "".join(out) + "</ol>"
+
+
+FLOW4 = [
+    ("申し込む", "このホームページから。<br />費用はかかりません。"),
+    ("アンケートに答える", "担当者が伺い、<br />社員さまが答えます。"),
+    ("課題が分かる", "結果から、会社の<br />健康の課題をお伝えします。"),
+    ("課題に合う施策", "運動・食事・心の健康など、<br />課題に合わせて行います。"),
+]
+
+
+def steps4(items=FLOW4):
+    """健康経営の流れ。大きな番号と矢印で、左から右へ順に読める4つの手順（2026-12-01 安部さん「フローがわかりにくい」）。
+    手順の中にリンクは置かない。見出しは1行、説明は短く。"""
+    li = "".join(
+        f'<li class="reveal" style="--c:{ROW_COLORS[i % len(ROW_COLORS)]}"><b class="st4-n">{i + 1}</b>'
+        f'<p class="st4-t">{t}</p><p class="st4-d">{d}</p></li>'
+        for i, (t, d) in enumerate(items)
+    )
+    return f'<ol class="st4" data-stagger>{li}</ol>'
 
 
 def cols(items, n=3, colors=ROW_COLORS):
