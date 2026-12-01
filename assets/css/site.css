@@ -27,7 +27,7 @@
 
   --font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", sans-serif;
   --font-en: "Noto Sans JP", "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", sans-serif;
-  --font-serif: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+  --font-serif: var(--font); /* 明朝体はやめて、書体は1つ（2026-12-01） */
 
   --ease: cubic-bezier(.16, 1, .3, 1);
   --ease-sheet: cubic-bezier(.32, .72, 0, 1);
@@ -1030,4 +1030,40 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
   .st4-t { margin: 0; padding-top: 8px; white-space: normal; }
   .st4 > li:not(:last-child)::after { top: 54px; bottom: 6px; right: auto; left: 20px; width: 2px; height: auto; background: var(--line); }
   .st4 > li:not(:last-child)::before { display: none; }
+}
+
+/* 残りのまとまりも、画面1枚で見渡せる大きさに（2026-12-01 安部さん「もちろん残りもやろ」） */
+.letter { font-size: 16px; line-height: 1.9; letter-spacing: 0; font-weight: 500; }
+.letter p { margin-bottom: 1em; }
+@media (min-width: 1024px) {
+  /* 3つの事業：重なるカードを低く */
+  .stack-card { min-height: min(62svh, 480px); }
+  /* 行動指針：大きな文字の行を低く */
+  .val { padding: 12px 4px; }
+  .val-ja { font-size: clamp(40px, 4.2vw, 58px); }
+  .val-en { font-size: 20px; }
+  .val-d { font-size: 16px; }
+  /* SDGs の一覧：9つ×2段 */
+  .sdg-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .sdg-wrap { padding: 24px 28px; }
+  /* スペシャリストの写真：3列（1人でも縦に大きくしない） */
+  .members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 安部さんのメッセージ：文を2つに分けて左右に、写真は右 */
+  .spc-body.has-photo { display: grid; grid-template-columns: 1fr 1fr minmax(0, .8fr); gap: 0 44px; align-items: start; }
+  .spc-body.has-photo > .letter:first-child { grid-column: 1; grid-row: 1; }
+  .spc-body.has-photo > .letter:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+  .spc-body.has-photo > .haki { grid-column: 1 / 3; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: 8px 0; }
+  .spc-body.has-photo > .photo { grid-column: 3; grid-row: 1 / 3; margin-top: 0 !important; aspect-ratio: 3 / 4; }
+  .spc-body.has-photo .haki b { font-size: 22px; }
+}
+@media (min-width: 1024px) {
+  .scrub { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.75; }
+  .before-after .photo { aspect-ratio: 16 / 10; }
+  .before-after + .wrap-narrow { margin-top: 24px !important; }
+}
+@media (min-width: 1024px) {
+  /* お問い合わせ：入力欄を2つずつ横に、ご用件の欄は低く（2026-12-01） */
+  .contact-form { grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  .contact-form > :not(.field), .contact-form > .field:has(textarea), .contact-form > .field:has(select) { grid-column: 1 / -1; }
+  .contact-form .field textarea { min-height: 120px; }
 }
