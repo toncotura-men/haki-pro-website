@@ -829,12 +829,12 @@ def build_health():
           <ul class="dl-list reveal">
             <li>回答をもとに、会社の今の状態をAIが診断</li>
             <li>10問でわかる、職場の健康セルフチェック</li>
-            <li>人が1人辞めたときの費用と、社員1人あたりの月額</li>
+            <li>無料のアンケートから施策までの進め方</li>
+            <li>見えた課題と、合う施策の組み合わせ</li>
             <li>健康経営優良法人の申請・発表のカレンダー</li>
-            <li>12か月の運動指導テーマ例</li>
             <li>書き込んで使える、導入検討シート</li>
           </ul>
-          <p class="dl-note reveal">PDF・10ページ・約520KB　チェック欄と記入欄は、印刷しなくても入力できます。</p>
+          <p class="dl-note reveal">PDF・9ページ・約2MB　チェック欄と記入欄は、印刷しなくても入力できます。</p>
         </div>
         <div class="dl-start reveal">
           <p class="dl-start-k">健康経営かんたん診断</p>
