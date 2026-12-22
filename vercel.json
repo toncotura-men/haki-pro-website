@@ -2,9 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/kenkou-keiei",
-      "destination": "/kenkou-keiei/",
-      "permanent": true
+      "source": "/kenkou-keiei/:path*",
+      "destination": "/health-management/",
+      "permanent": false
+    },
+    {
+      "source": "/health-management/survey/:path*",
+      "destination": "/health-management/",
+      "permanent": false
     },
     {
       "source": "/pumps",
@@ -28,26 +33,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/kenkou-keiei/",
-      "destination": "/kenkou-keiei/k/kenko.html"
-    },
-    {
-      "source": "/kenkou-keiei/admin",
-      "destination": "/kenkou-keiei/k/kenko-admin.html"
-    },
-    {
-      "source": "/kenkou-keiei/sample",
-      "destination": "/kenkou-keiei/k/kenko-admin.html"
-    },
-    {
-      "source": "/kenkou-keiei/manage",
-      "destination": "/kenkou-keiei/k/kenko-admin.html"
-    },
-    {
-      "source": "/kenkou-keiei/apply",
-      "destination": "/kenkou-keiei/k/kenko-admin.html"
-    },
     {
       "source": "/pumps/",
       "destination": "https://toncotura-men.github.io/company-website/index.html"

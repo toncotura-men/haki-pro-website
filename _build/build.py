@@ -705,22 +705,7 @@ def build_health():
         ("申請する", "経済産業省の「ACTION！健康経営」から、毎年8月〜10月中旬に申請します。"),
         ("認定の発表", "翌年3月。<br />認定されるとホームページや名刺に認定マークを使えます。" + MARK),
     ]
-    # 進め方（2026-12-01 安部さん指示「まずは無料の社内アンケート → 出てきた課題を基に施策。フローをわかりやすく」）
     body = hero("WELLNESS", "企業の健康は、<br />従業員の健康で<br />支えられている。", "「組織のパーソナルトレーナー」として、従業員の健康から会社の生産性を高めます。", "pulse", crumbs=crumbs(pre, ("健康経営サポート事業", None))) + f"""
-    <section class="sec flow" id="flow">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow reveal">FLOW</p>
-          <h2 class="h2 split">まずは、無料の<br />社内アンケートから。</h2>
-          <p class="lead reveal">いきなり契約ではなく、社員さまの今の状態を知るところから始めます。</p>
-        </div>
-        {steps4()}
-        <div class="btn-row reveal" style="margin-top:40px;align-items:center;gap:28px">
-          <a class="btn magnetic" href="survey/#apply">無料でアンケートを申し込む <span class="arr">{arrow()}</span></a>
-          <a class="link-arrow" href="survey/">アンケートについて詳しく <span class="circle">{arrow()}</span></a>
-        </div>
-      </div>
-    </section>
     <section class="sec">
       <div class="wrap split-2" style="align-items:start">
         <div>
@@ -824,7 +809,6 @@ def build_health():
           <ul class="dl-list reveal">
             <li>回答をもとに、会社の今の状態をAIが診断</li>
             <li>10問でわかる、職場の健康セルフチェック</li>
-            <li>無料のアンケートから施策までの進め方</li>
             <li>見えた課題と、合う施策の組み合わせ</li>
             <li>健康経営優良法人の申請・発表のカレンダー</li>
             <li>書き込んで使える、導入検討シート</li>
@@ -840,102 +824,12 @@ def build_health():
             <li><b>3</b>診断結果とガイドを受け取る</li>
           </ol>
           <a class="btn btn-rainbow dl-start-btn" href="shindan/">診断をはじめる <span class="arr">{arrow()}</span></a>
-          <a class="dl-start-pdf" href="survey/">社員さまのアンケート（無料）はこちら <span aria-hidden="true">→</span></a>
           <a class="dl-start-pdf" href="{pre}assets/doc/haki-pro-kenko-keiei.pdf" download="HAKIpro_kenko-keiei_hajimeno-ippo.pdf">資料（PDF）だけダウンロードする <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 {donation(pre)}{cta(pre)}"""
     page("health-management", "健康経営サポート事業", "元プロアスリートと専門家が「組織のパーソナルトレーナー」として、月1回の運動指導の月額プラン（月50,000円から）・体力測定・栄養調査・ストレスチェックなどで、企業の健康経営を支えます。", body, scene=True)
-
-
-def build_survey():
-    """健康経営のアンケート（無料）。2026-12-01 安部さん指示：
-    「HAKI pro オリジナルのアンケートはなし。協力会社（アクサ生命）のアンケートを受けてもらう。担当者が伺う」。
-    オリジナルのアンケートの中身（報告書・QR・約15分・測り直し）は書かない。以下は最初の指示：
-    「3分診断とは別に、ちゃんとアンケートの話を作って」「正規で申し込まないとできないように。担当の人が伺う」。
-    申し込み（/kenkou-keiei/apply）は受付だけ。担当者が伺って説明し、管理画面で承認してから QR が出る（kenkou-keiei-lp の shindan）。
-    アクサ生命の名前・ロゴは、先方が文面を OK するまで載せない（協力会社の同行は「生命保険会社の担当者」と書く）"""
-    pre = "../../"
-    pairs = [
-        ("肩こり・腰痛・運動不足", "出張運動指導・体力測定"),
-        ("食事の乱れ・体重", "栄養調査"),
-        ("ストレス・気分の落ち込み", "ストレスチェック"),
-        ("相談できる人がいない", "健康・メンタルヘルス LINE 相談窓口"),
-        ("健康診断のあと、病院に行かない", "産業医の選任"),
-        ("健康のことを知らない", "健康セミナー"),
-        ("職場に活気がない", "覇氣セミナー"),
-    ]
-    steps = [
-        ("申し込む", "このページから。<br />無料です。"),
-        ("担当者からご連絡", "お電話かメールで、<br />伺う日を決めます。"),
-        ("担当者が伺う", "アンケートの進め方を<br />ご説明します。"),
-        ("社員さまが答える", "社員さまに、アンケートに<br />答えていただきます。"),
-        ("課題をお伝えする", "結果から、御社の課題と<br />最初に打つ手を。"),
-        ("課題に合わせた施策", "課題に合う施策を選び、<br />1つから始められます。"),
-    ]
-    diff = dtable(
-        ["", "健康経営のアンケート", "健康経営かんたん診断"],
-        [
-            ("答える人", "社員さま", "ご担当者さま1人"),
-            ("わかること", "社員さまの体と働き方から見える、会社の健康の課題", "会社の取り組みの進み具合の目安"),
-            ("始め方", "申し込み → 担当者が伺ってご説明", "このホームページで、その場ですぐ（約3分）"),
-            ("料金", "無料", "無料"),
-        ],
-    )
-    body = hero("SURVEY", "まずは、社員の今を<br />無料で調べる。", "担当者が伺い、社員さまに健康のアンケートに答えていただきます。<br />結果から御社の課題を見つけ、課題に合う施策をご提案します。", "pulse",
-                crumbs=crumbs(pre, ("健康経営", f"{pre}health-management/"), ("健康経営のアンケート", None))) + f"""
-    <section class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow reveal">ISSUE → ACTION</p>
-          <h2 class="h2 split">見えた課題に、<br />合う施策を当てる。</h2>
-          <p class="lead reveal">思いつきの施策は続きません。<br />アンケートで課題を確かめてから、打つ手を決めます。</p>
-        </div>
-        {dtable(["アンケートで見えた課題", "HAKI pro の施策"], pairs)}
-        <div class="btn-row reveal" style="margin-top:32px">
-          <a class="link-arrow" href="../#program">施策の中身を見る <span class="circle">{arrow()}</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec bg-2">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow reveal">FLOW</p>
-          <h2 class="h2 split">申し込みから、<br />施策を始めるまで</h2>
-          <p class="lead reveal">お申し込みのあと、担当者からご連絡し、伺う日を決めます。<br />協力している生命保険会社の担当者が同行することがあります。</p>
-        </div>
-        {steps4()}
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow reveal">DIFFERENCE</p>
-          <h2 class="h2 split">かんたん診断との違い</h2>
-          <p class="lead reveal">かんたん診断は、ご担当者さまが会社の取り組みを3分で確かめるものです。<br />アンケートは、社員さまに答えていただき、会社の健康の課題を見つけます。</p>
-        </div>
-        {diff}
-        <div class="btn-row reveal" style="margin-top:32px">
-          <a class="link-arrow" href="../shindan/">かんたん診断はこちら <span class="circle">{arrow()}</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec night" id="apply" data-dark>
-      <div class="wrap-narrow" style="text-align:center">
-        <p class="eyebrow reveal" style="justify-content:center">APPLY</p>
-        <h2 class="h2 split">無料で申し込む</h2>
-        <p class="lead reveal" style="margin:20px auto 0">会社名・ご担当者さまのお名前・ご連絡先・社員の人数を入れるだけです。<br />担当者からご連絡し、伺う日を決めます。</p>
-        <div class="btn-row reveal" style="justify-content:center;margin-top:32px">
-          <a class="btn magnetic" href="/kenkou-keiei/apply">申し込みのページへ <span class="arr">{arrow()}</span></a>
-        </div>
-      </div>
-    </section>
-{cta(pre)}"""
-    page("health-management/survey", "健康経営のアンケート（無料）", "担当者が伺い、社員さまに健康のアンケートに答えていただきます（無料）。結果から御社の課題を見つけ、課題に合う施策をご提案します。", body, scene=True)
 
 
 def build_shindan():
@@ -1004,25 +898,6 @@ def rows(items, href=None, start=1, colors=ROW_COLORS):
             f'<span class="row-b"><span class="row-t">{title}</span><span class="row-d">{desc}</span></span>{go}</{tag}></li>'
         )
     return '<ol class="rows" data-stagger>' + "".join(out) + "</ol>"
-
-
-FLOW4 = [
-    ("申し込む", "このホームページから。<br />費用はかかりません。"),
-    ("アンケートに答える", "担当者が伺い、<br />社員さまが答えます。"),
-    ("課題が分かる", "結果から、会社の<br />健康の課題をお伝えします。"),
-    ("課題に合う施策", "運動・食事・心の健康など、<br />課題に合わせて行います。"),
-]
-
-
-def steps4(items=FLOW4):
-    """健康経営の流れ。大きな番号と矢印で、左から右へ順に読める4つの手順（2026-12-01 安部さん「フローがわかりにくい」）。
-    手順の中にリンクは置かない。見出しは1行、説明は短く。"""
-    li = "".join(
-        f'<li class="reveal" style="--c:{ROW_COLORS[i % len(ROW_COLORS)]}"><b class="st4-n">{i + 1}</b>'
-        f'<p class="st4-t">{t}</p><p class="st4-d">{d}</p></li>'
-        for i, (t, d) in enumerate(items)
-    )
-    return f'<ol class="st4" data-stagger>{li}</ol>'
 
 
 def cols(items, n=3, colors=ROW_COLORS):
@@ -1566,7 +1441,6 @@ if __name__ == "__main__":
     build_project()
     build_health()
     build_shindan()
-    build_survey()
     build_ball()
     build_sponsor()
     build_specialists()
